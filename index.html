@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือการใช้งาน — ระบบรายงานสอบสวนโรค รพ.สต.บ้านคำใหญ่</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --primary-light: #ccfbf1;
+  --primary-50: #f0fdfa;
+  --accent: #f59e0b;
+  --danger: #dc2626;
+  --success: #10b981;
+  --info: #3b82f6;
+  --bg: #f8fafc;
+  --bg-soft: #f1f5f9;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-soft: #94a3b8;
+  --gradient-brand: linear-gradient(135deg, #0f766e 0%, #06b6d4 50%, #0891b2 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.75;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layout */
+.layout { display: flex; max-width: 1400px; margin: 0 auto; }
+
+/* Sidebar (TOC) */
+.toc {
+  width: 280px; flex-shrink: 0; background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  padding: 24px 16px;
+}
+.toc-header {
+  background: var(--gradient-brand); color: white; padding: 16px;
+  border-radius: 10px; margin-bottom: 16px;
+}
+.toc-header h2 { font-size: 14px; font-weight: 700; }
+.toc-header .small { font-size: 11.5px; opacity: 0.9; margin-top: 2px; }
+.toc h3 {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text-muted); padding: 12px 10px 6px; font-weight: 600;
+}
+.toc ol { list-style: none; }
+.toc ol li a {
+  display: block; padding: 7px 12px; color: var(--text-muted);
+  text-decoration: none; font-size: 13.5px; border-radius: 6px;
+  transition: all 0.15s; border-left: 2px solid transparent;
+}
+.toc ol li a:hover { background: var(--primary-50); color: var(--primary-dark); border-left-color: var(--primary); }
+.toc ol li a.active { background: var(--primary); color: white; border-left-color: var(--primary-dark); }
+
+/* Main content */
+main {
+  flex: 1; min-width: 0; padding: 40px 50px;
+  background: var(--surface); margin: 0;
+  max-width: 900px;
+}
+
+/* Cover */
+.cover {
+  background: var(--gradient-brand); color: white; border-radius: 16px;
+  padding: 44px 36px; margin-bottom: 36px; text-align: center;
+  box-shadow: 0 10px 30px rgba(15, 118, 110, 0.2);
+  position: relative; overflow: hidden;
+}
+.cover::after {
+  content:''; position:absolute; right:-50px; top:-50px;
+  width: 200px; height: 200px; background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+.cover .icon { font-size: 56px; margin-bottom: 14px; }
+.cover h1 {
+  font-size: 28px; font-weight: 700; letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.cover .sub { font-size: 17px; opacity: 0.95; margin-top: 6px; font-weight: 500; }
+.cover .meta { font-size: 13px; opacity: 0.85; margin-top: 18px; }
+.cover .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.cover .badge {
+  background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px;
+  font-size: 12px; backdrop-filter: blur(6px);
+}
+
+/* Headings */
+h1, h2, h3, h4 { color: var(--primary-dark); font-weight: 600; line-height: 1.4; }
+h1 { font-size: 30px; margin-top: 40px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 3px solid var(--primary); }
+h2 { font-size: 22px; margin-top: 36px; margin-bottom: 14px; padding-left: 12px; border-left: 4px solid var(--primary); }
+h3 { font-size: 17px; margin-top: 24px; margin-bottom: 10px; color: var(--primary); }
+h4 { font-size: 15px; margin-top: 18px; margin-bottom: 8px; color: var(--text); }
+
+p { margin-bottom: 12px; color: var(--text); }
+strong { font-weight: 600; color: var(--text); }
+em { color: var(--text-muted); font-style: italic; }
+
+/* Lists */
+ul, ol { margin: 10px 0 14px 26px; }
+li { margin-bottom: 6px; padding-left: 4px; }
+li::marker { color: var(--primary); }
+
+/* Tables */
+table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  margin: 16px 0; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border: 1px solid var(--border);
+}
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+th { background: var(--primary-50); color: var(--primary-dark); font-weight: 600; font-size: 13.5px; }
+tr:last-child td { border-bottom: none; }
+tr:hover { background: var(--bg-soft); }
+td code { background: var(--bg-soft); padding: 1px 6px; border-radius: 4px; font-size: 13px; font-family: 'Inter', monospace; }
+
+/* Code */
+code { background: var(--bg-soft); padding: 2px 7px; border-radius: 4px; font-size: 0.92em; font-family: 'Inter', SF Mono, monospace; color: var(--primary-dark); }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.6; margin: 12px 0; }
+pre code { background: transparent; color: inherit; padding: 0; }
+
+/* Blockquote / callout */
+blockquote {
+  background: linear-gradient(90deg, #fef3c7 0%, #fffbeb 100%);
+  border-left: 4px solid var(--accent); padding: 12px 16px;
+  border-radius: 6px; margin: 14px 0; color: #78350f;
+}
+blockquote strong { color: #78350f; }
+
+.callout-success { background: linear-gradient(90deg, #d1fae5, #f0fdf4); border-left: 4px solid var(--success); padding: 12px 16px; border-radius: 6px; margin: 14px 0; color: #064e3b; }
+.callout-warning { background: linear-gradient(90deg, #fef3c7, #fffbeb); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 14px 0; color: #78350f; }
+.callout-danger { background: linear-gradient(90deg, #fee2e2, #fef2f2); border-left: 4px solid var(--danger); padding: 12px 16px; border-radius: 6px; margin: 14px 0; color: #991b1b; }
+
+/* Links */
+a { color: var(--primary); text-decoration: none; transition: color 0.15s; }
+a:hover { color: var(--primary-dark); text-decoration: underline; }
+
+/* Section divider */
+hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* Footer */
+.footer {
+  margin-top: 60px; padding: 24px; background: var(--bg-soft);
+  border-radius: 12px; text-align: center; font-size: 13px; color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* Mobile menu button */
+.menu-btn {
+  display: none; position: fixed; top: 14px; right: 14px; z-index: 100;
+  width: 44px; height: 44px; background: var(--primary); color: white;
+  border-radius: 50%; border: none; font-size: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2); cursor: pointer;
+}
+
+/* Print */
+@media print {
+  .toc, .menu-btn, .top-actions { display: none !important; }
+  body { background: white; font-size: 11pt; }
+  .layout { display: block; }
+  main { padding: 0; max-width: 100%; box-shadow: none; }
+  .cover { box-shadow: none; page-break-after: always; }
+  h1, h2, h3 { page-break-after: avoid; }
+  table, blockquote { page-break-inside: avoid; }
+  a { color: inherit; }
+  pre { white-space: pre-wrap; }
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .toc {
+    position: fixed; top: 0; left: -300px; width: 280px; height: 100vh;
+    z-index: 99; transition: left 0.25s; box-shadow: 0 0 30px rgba(0,0,0,0.15);
+  }
+  .toc.open { left: 0; }
+  .menu-btn { display: block; }
+  main { padding: 60px 18px 30px; max-width: 100%; }
+  .cover { padding: 28px 20px; }
+  .cover h1 { font-size: 22px; }
+  table { font-size: 13px; }
+  th, td { padding: 8px 10px; }
+}
+
+/* Top action bar */
+.top-actions {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px; display: flex; gap: 8px; align-items: center; justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; background: var(--primary); color: white;
+  border-radius: 6px; font-size: 13.5px; font-weight: 500;
+  border: none; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--primary-dark); color: white; text-decoration: none; }
+.btn-secondary { background: white; color: var(--primary); border: 1px solid var(--primary); }
+.btn-secondary:hover { background: var(--primary-50); color: var(--primary-dark); }
+
+.tag {
+  display: inline-block; padding: 1px 9px; border-radius: 99px;
+  font-size: 11.5px; font-weight: 500;
+}
+.tag-green { background: #d1fae5; color: #047857; }
+.tag-yellow { background: #fef3c7; color: #b45309; }
+.tag-red { background: #fee2e2; color: #b91c1c; }
+.tag-blue { background: #dbeafe; color: #1d4ed8; }
+.tag-gray { background: #e2e8f0; color: #475569; }
+
+/* Reading progress */
+.progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: var(--primary); z-index: 200;
+  transition: width 0.1s;
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<button class="menu-btn" onclick="document.querySelector('.toc').classList.toggle('open')">☰</button>
+
+<div class="layout">
+
+<!-- TABLE OF CONTENTS -->
+<aside class="toc">
+  <div class="toc-header">
+    <h2>📖 คู่มือการใช้งาน</h2>
+    <div class="small">รพ.สต.บ้านคำใหญ่ · v3.1</div>
+  </div>
+  <h3>เริ่มต้นใช้งาน</h3>
+  <ol>
+    <li><a href="#sec-1">1. เกี่ยวกับระบบ</a></li>
+    <li><a href="#sec-2">2. ข้อกำหนดการใช้งาน</a></li>
+    <li><a href="#sec-3">3. การเข้าใช้งานครั้งแรก</a></li>
+    <li><a href="#sec-4">4. โครงสร้างเมนูหลัก</a></li>
+  </ol>
+  <h3>การใช้งานพื้นฐาน</h3>
+  <ol start="5">
+    <li><a href="#sec-5">5. Dashboard</a></li>
+    <li><a href="#sec-6">6. สร้างรายงานใหม่</a></li>
+    <li><a href="#sec-7">7. กรอกฟอร์มสอบสวน</a></li>
+    <li><a href="#sec-8">8. GPS และแผนที่</a></li>
+    <li><a href="#sec-9">9. รูปภาพแนบ</a></li>
+    <li><a href="#sec-10">10. ส่งออก PDF / Word</a></li>
+    <li><a href="#sec-11">11. AI สร้างรายงานเชิงพรรณนา</a></li>
+    <li><a href="#sec-12">12. แผนที่การเกิดโรค</a></li>
+    <li><a href="#sec-13">13. รายงานทั้งหมด</a></li>
+  </ol>
+  <h3>การจัดการระบบ</h3>
+  <ol start="14">
+    <li><a href="#sec-14">14. ทีมสอบสวนโรค</a></li>
+    <li><a href="#sec-15">15. ตั้งค่าระบบ</a></li>
+    <li><a href="#sec-16">16. จัดการผู้ใช้ (admin)</a></li>
+    <li><a href="#sec-17">17. Audit Log (admin)</a></li>
+  </ol>
+  <h3>ช่วยเหลือ</h3>
+  <ol start="18">
+    <li><a href="#sec-18">18. การใช้งานบนมือถือ</a></li>
+    <li><a href="#sec-19">19. ปัญหาที่พบบ่อย</a></li>
+    <li><a href="#sec-20">20. Best Practices</a></li>
+    <li><a href="#sec-21">21. ติดต่อสนับสนุน</a></li>
+  </ol>
+  <h3>ภาคผนวก</h3>
+  <ol>
+    <li><a href="#app-a">ก. ปุ่มลัด</a></li>
+    <li><a href="#app-b">ข. 12 หมู่บ้าน</a></li>
+    <li><a href="#app-c">ค. คำศัพท์</a></li>
+  </ol>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main>
+
+<div class="top-actions no-print">
+  <button class="btn btn-secondary" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+  <a class="btn btn-secondary" href="#sec-1">⬆ กลับไปบนสุด</a>
+</div>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="icon">🏥</div>
+  <h1>คู่มือการใช้งาน<br>ระบบรายงานสอบสวนโรคเฉพาะราย</h1>
+  <div class="sub">โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านคำใหญ่</div>
+  <div class="sub" style="font-size:14px; opacity:0.9">อำเภอห้วยเม็ก จังหวัดกาฬสินธุ์</div>
+  <div class="meta">
+    📋 สำหรับเจ้าหน้าที่งานควบคุมโรค<br>
+    เวอร์ชัน 3.1 (Cloud) · ปรับปรุงล่าสุด พฤษภาคม 2569
+  </div>
+  <div class="badges">
+    <span class="badge">🔐 ปลอดภัยตาม PDPA</span>
+    <span class="badge">📱 รองรับมือถือ</span>
+    <span class="badge">🤖 AI เชิงพรรณนา</span>
+    <span class="badge">🗺️ แผนที่ GPS</span>
+    <span class="badge">☁️ ระบบ Cloud</span>
+  </div>
+</div>
+
+<p style="text-align:center; color: var(--text-muted); font-size:14px; padding:14px; background:var(--primary-50); border-radius:8px;">
+อ้างอิงแบบฟอร์ม: <strong>กองระบาดวิทยา กรมควบคุมโรค กระทรวงสาธารณสุข</strong><br>
+"นิยามโรคและแนวทางการรายงานโรคติดต่ออันตรายและโรคติดต่อที่ต้องเฝ้าระวังในประเทศไทย"
+</p>
+
+<h1 id="sec-1">1. เกี่ยวกับระบบ</h1>
+
+<h2>1.1 ระบบนี้คืออะไร</h2>
+<p>ระบบรายงานสอบสวนโรคเฉพาะรายเป็นเครื่องมือดิจิทัลสำหรับช่วยเจ้าหน้าที่งานควบคุมโรคใน รพ.สต.บ้านคำใหญ่ ในการจัดทำรายงานสอบสวนโรคติดต่อเฉพาะรายทั้ง 11 โรค ตามแบบฟอร์มของกองระบาดวิทยา กรมควบคุมโรค เพื่อนำส่งสำนักงานสาธารณสุขอำเภอห้วยเม็กตามระบบเฝ้าระวังโรค</p>
+
+<h2>1.2 ข้อดีของการใช้ระบบนี้</h2>
+
+<h3>สำหรับเจ้าหน้าที่</h3>
+<ul>
+  <li>กรอกข้อมูลครั้งเดียว ใช้ได้ทุกที่ — มือถือ, แท็บเล็ต, คอมพิวเตอร์</li>
+  <li>ฟอร์มเป็นไปตามมาตรฐานกรมควบคุมโรค ไม่ต้องคัดลอกหรือพิมพ์ใหม่</li>
+  <li>บันทึกอัตโนมัติทุก 60 วินาที — ไม่ต้องกลัวข้อมูลหาย</li>
+  <li>ดึงตำแหน่ง GPS ปักหมุดบนแผนที่ได้ทันที</li>
+  <li>ส่งออก PDF พร้อมลายเซ็นทีมสอบสวน เตรียมส่ง สสอ. ได้เลย</li>
+  <li>AI ช่วยร่างรายงานเชิงพรรณนาฉบับสมบูรณ์ใน 30 วินาที</li>
+</ul>
+
+<h3>สำหรับงานควบคุมโรค</h3>
+<ul>
+  <li>เห็นภาพรวมการเกิดโรคในพื้นที่ผ่าน Dashboard และแผนที่</li>
+  <li>ค้นหารายงานเก่าได้ทันทีตามชื่อ/HN/บัตรประชาชน/โรค</li>
+  <li>บันทึกย้อนกลับได้ — ใครแก้อะไรเมื่อไหร่</li>
+  <li>ใช้วิเคราะห์แนวโน้มของโรคในพื้นที่</li>
+</ul>
+
+<h3>สำหรับการบริหารจัดการ</h3>
+<ul>
+  <li>ข้อมูลเก็บใน Google Sheet — สำรองอัตโนมัติบน Google Drive</li>
+  <li>รองรับ พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA) — มีระบบ login ปลอดภัย</li>
+  <li>ทุกการกระทำถูกบันทึกใน audit log</li>
+</ul>
+
+<h2>1.3 โรคที่รองรับ (11 โรค)</h2>
+<table>
+<thead><tr><th>โรค</th><th>รหัส</th><th>ภาษาอังกฤษ</th></tr></thead>
+<tbody>
+<tr><td>โรคมือ เท้า ปาก</td><td><code>HFMD</code></td><td>Hand foot and mouth disease</td></tr>
+<tr><td>โรคไข้เลือดออก</td><td><code>DF</code></td><td>Dengue fever</td></tr>
+<tr><td>ไข้หวัดใหญ่ / SARI</td><td><code>FLU</code></td><td>Influenza / SARI</td></tr>
+<tr><td>โรคเมลิออยโดสิส</td><td><code>MEL</code></td><td>Melioidosis</td></tr>
+<tr><td>โรคเลปโตสไปโรสิส</td><td><code>LEP</code></td><td>Leptospirosis</td></tr>
+<tr><td>โรคสครับไทฟัส</td><td><code>ST</code></td><td>Scrub typhus</td></tr>
+<tr><td>โรคหูดับ</td><td><code>SS</code></td><td>Streptococcus suis</td></tr>
+<tr><td>AFP / โรคโปลิโอ</td><td><code>AFP</code></td><td>Acute Flaccid Paralysis / Polio</td></tr>
+<tr><td>โรคแอนแทรกซ์</td><td><code>ANT</code></td><td>Anthrax</td></tr>
+<tr><td>วัณโรค</td><td><code>TB</code></td><td>Tuberculosis</td></tr>
+<tr><td>AEFI</td><td><code>AEFI</code></td><td>Adverse Event Following Immunization</td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h1 id="sec-2">2. ข้อกำหนดการใช้งาน</h1>
+
+<h3>2.1 อุปกรณ์ที่รองรับ</h3>
+<ul>
+  <li>คอมพิวเตอร์ตั้งโต๊ะ / โน้ตบุ๊ก (Windows, macOS, Linux)</li>
+  <li>แท็บเล็ต (iPad, Android)</li>
+  <li>โทรศัพท์มือถือ (iOS, Android)</li>
+</ul>
+
+<h3>2.2 เบราว์เซอร์ที่แนะนำ</h3>
+<ul>
+  <li><strong>Google Chrome</strong> (ดีที่สุด)</li>
+  <li>Microsoft Edge</li>
+  <li>Safari (สำหรับ iPhone/iPad)</li>
+  <li>Firefox</li>
+</ul>
+
+<h3>2.3 อินเทอร์เน็ต</h3>
+<p>ต้องเชื่อมต่ออินเทอร์เน็ตขณะใช้งาน เพราะข้อมูลถูกเก็บบน Google Sheet ส่วนกลาง</p>
+
+<h3>2.4 บัญชีที่ต้องมี</h3>
+<ul>
+  <li><strong>Username + Password</strong> ที่ผู้ดูแลระบบ (admin) สร้างให้</li>
+  <li>ไม่จำเป็นต้องมีบัญชี Google ส่วนตัว (แม้ระบบทำงานบน Google Cloud)</li>
+</ul>
+
+<hr>
+
+<h1 id="sec-3">3. การเข้าใช้งานครั้งแรก</h1>
+
+<h2>3.1 เปิดระบบ</h2>
+<ol>
+  <li>ผู้ดูแลระบบจะส่ง <strong>URL ของระบบ</strong> ให้ทางไลน์/อีเมล (ลิงก์ที่ขึ้นต้นด้วย <code>script.google.com/macros/s/...</code>)</li>
+  <li>คัดลอก URL นี้และวางในเบราว์เซอร์</li>
+  <li>แนะนำให้ <strong>เพิ่ม Bookmark</strong> เพื่อเข้าถึงได้รวดเร็วในครั้งต่อไป</li>
+</ol>
+
+<h2>3.2 หน้า Login</h2>
+<p>หน้าจอแรกที่เห็นจะเป็นหน้า login พื้นหลังเป็นไล่สีฟ้า-เขียว มีกล่องสีขาวตรงกลาง</p>
+<ol>
+  <li>กรอก <strong>ชื่อผู้ใช้ (Username)</strong> ที่ได้รับ</li>
+  <li>กรอก <strong>รหัสผ่าน (Password)</strong> ที่ได้รับ</li>
+  <li>คลิกปุ่ม <strong>เข้าสู่ระบบ</strong></li>
+</ol>
+
+<h2>3.3 การเปลี่ยนรหัสผ่านครั้งแรก</h2>
+<p>ในการ login ครั้งแรก ระบบจะ<strong>บังคับ</strong>ให้เปลี่ยนรหัสผ่าน เพื่อความปลอดภัย:</p>
+<ol>
+  <li>กรอกรหัสผ่านเดิม</li>
+  <li>กรอกรหัสผ่านใหม่ (อย่างน้อย 8 ตัวอักษร) — ควรประกอบด้วยตัวอักษรใหญ่ ตัวอักษรเล็ก และตัวเลข</li>
+  <li>กรอกรหัสผ่านใหม่อีกครั้งเพื่อยืนยัน</li>
+  <li>คลิก <strong>เปลี่ยนรหัสผ่าน</strong></li>
+</ol>
+
+<blockquote><strong>💡 คำแนะนำ:</strong> จดรหัสผ่านใหม่ไว้ในที่ปลอดภัย เพราะถ้าลืม ต้องให้ผู้ดูแลระบบรีเซ็ตให้ใหม่</blockquote>
+
+<h2>3.4 การออกจากระบบ</h2>
+<ul>
+  <li>คลิกปุ่ม <strong>🚪 ออกจากระบบ</strong> ที่ด้านล่างของเมนูซ้าย</li>
+  <li>ระบบจะออกจาก session และกลับไปหน้า login</li>
+  <li>หากไม่ออกจากระบบ session จะหมดอายุอัตโนมัติใน 8 ชั่วโมง</li>
+</ul>
+
+<hr>
+
+<h1 id="sec-4">4. โครงสร้างเมนูหลัก</h1>
+
+<p>หลัง login สำเร็จ จะเห็นโครงสร้างหน้าจอแบ่งเป็น 2 ส่วน:</p>
+<ul>
+  <li><strong>ด้านซ้าย:</strong> แถบเมนู (Sidebar) — บนคอมพิวเตอร์แสดงตลอดเวลา, บนมือถือต้องกดปุ่ม <strong>☰</strong> เพื่อเปิด</li>
+  <li><strong>ด้านขวา:</strong> เนื้อหาของเมนูที่เลือก</li>
+</ul>
+
+<h2>เมนูทั้งหมด</h2>
+<table>
+<thead><tr><th>เมนู</th><th>สำหรับ</th><th>คำอธิบายย่อ</th></tr></thead>
+<tbody>
+<tr><td>📊 Dashboard</td><td>ทุกคน</td><td>หน้าสรุปสถิติและรายงานล่าสุด</td></tr>
+<tr><td>➕ สร้างรายงานใหม่</td><td>ทุกคน</td><td>เลือกโรคและสร้างรายงานใหม่</td></tr>
+<tr><td>📋 รายงานทั้งหมด</td><td>ทุกคน</td><td>ค้นหา/แก้ไข/ลบรายงาน</td></tr>
+<tr><td>🗺️ แผนที่การเกิดโรค</td><td>ทุกคน</td><td>ดูตำแหน่งผู้ป่วยทั้งหมดบนแผนที่</td></tr>
+<tr><td>👥 ทีมสอบสวนโรค</td><td>ทุกคน</td><td>จัดการรายชื่อทีมที่จะลงนามในรายงาน</td></tr>
+<tr><td>🔐 จัดการผู้ใช้</td><td><span class="tag tag-red">admin เท่านั้น</span></td><td>เพิ่ม/แก้ไข/ลบผู้ใช้ระบบ</td></tr>
+<tr><td>📜 Audit Log</td><td><span class="tag tag-red">admin เท่านั้น</span></td><td>ดูบันทึกการกระทำทั้งหมดในระบบ</td></tr>
+<tr><td>⚙️ ตั้งค่า</td><td>ทุกคน</td><td>ตั้งข้อมูลหน่วยงาน, API key (admin)</td></tr>
+<tr><td>👤 โปรไฟล์</td><td>ทุกคน</td><td>ดูข้อมูลตนเอง / เปลี่ยนรหัสผ่าน</td></tr>
+</tbody>
+</table>
+
+<h3>บทบาทผู้ใช้ (Roles)</h3>
+<ul>
+  <li><strong>admin (ผู้ดูแลระบบ):</strong> เห็นทุกเมนู สามารถจัดการผู้ใช้ ตั้งค่า API key และดู audit log ได้</li>
+  <li><strong>investigator (เจ้าหน้าที่):</strong> เห็นเมนูพื้นฐาน ใช้งานสร้าง/แก้/ดูรายงานได้</li>
+</ul>
+
+<hr>
+
+<h1 id="sec-5">5. Dashboard — หน้าสรุปสถิติ</h1>
+<p>หน้าแรกที่เห็นหลัง login ประกอบด้วย:</p>
+
+<h3>5.1 สถิติย่อด้านบน (4 กล่อง)</h3>
+<ol>
+  <li><strong>รายงานทั้งหมด</strong> — จำนวนรายงานสะสมทุกโรค</li>
+  <li><strong>7 วันล่าสุด</strong> (สีแดง) — รายงานที่บันทึกใน 7 วันที่ผ่านมา</li>
+  <li><strong>เดือนนี้</strong> (สีส้ม) — รายงานที่บันทึกในเดือนปัจจุบัน</li>
+  <li><strong>โรคที่พบ</strong> (สีเขียว) — จำนวนโรคที่มีอย่างน้อย 1 รายงาน</li>
+</ol>
+
+<h3>5.2 กราฟแยกตามโรค</h3>
+<p>แสดงรายชื่อโรคพร้อมจำนวนรายงาน เรียงจากมากไปน้อย</p>
+
+<h3>5.3 แนวโน้มรายเดือน</h3>
+<p>กราฟแท่งแสดงจำนวนรายงาน 6 เดือนล่าสุด — ดูแนวโน้มได้ว่าโรคในพื้นที่กำลังเพิ่มหรือลด</p>
+
+<h3>5.4 รายงานล่าสุด</h3>
+<p>ตารางแสดง 8 รายงานล่าสุด พร้อมปุ่ม <strong>ดู</strong> และ <strong>แก้ไข</strong></p>
+
+<blockquote><strong>💡 เคล็ดลับ:</strong> กดปุ่ม <strong>+ สร้างรายงานใหม่</strong> ที่มุมขวาเพื่อสร้างรายงานได้ทันทีจากหน้านี้</blockquote>
+
+<hr>
+
+<h1 id="sec-6">6. การสร้างรายงานใหม่</h1>
+
+<h3>6.1 ขั้นตอน</h3>
+<ol>
+  <li>คลิกเมนู <strong>➕ สร้างรายงานใหม่</strong> ที่แถบซ้าย</li>
+  <li>จะเห็นตารางการ์ด 11 โรค พร้อมไอคอนและสีประจำโรค</li>
+  <li>คลิกที่การ์ดของโรคที่ต้องการ</li>
+  <li>ระบบจะเปิดฟอร์มเปล่าให้กรอก</li>
+</ol>
+
+<h3>6.2 ฟอร์มของแต่ละโรค</h3>
+<p>ฟอร์มของแต่ละโรคจะมีโครงสร้างคล้ายกันทั้ง 9 หัวข้อ แต่จะมีรายการอาการและการตรวจห้องปฏิบัติการที่<strong>เฉพาะของแต่ละโรค</strong> เช่น</p>
+<ul>
+  <li><strong>ไข้เลือดออก:</strong> มีตาราง CBC 5 ครั้ง + ตารางสำรวจลูกน้ำยุงลาย</li>
+  <li><strong>AFP:</strong> มีฟิลด์ระดับกล้ามเนื้ออ่อนแรง 4 ตำแหน่ง + ประวัติวัคซีน OPV/IPV 5 ครั้ง</li>
+  <li><strong>AEFI:</strong> มี 9 หัวข้อพิเศษเฉพาะวัคซีน</li>
+</ul>
+
+<hr>
+
+<h1 id="sec-7">7. การกรอกฟอร์มสอบสวนโรค</h1>
+<p>ฟอร์มประกอบด้วย 9 หัวข้อหลัก เลื่อนลงไปตามลำดับ:</p>
+
+<h2>หัวข้อ 1: ข้อมูลทั่วไปของผู้ป่วย</h2>
+<ul>
+  <li><strong>คำนำหน้า, ชื่อ, สกุล</strong> — ใช้ตามบัตรประชาชน</li>
+  <li><strong>เลขบัตรประชาชน</strong> — 13 หลัก</li>
+  <li><strong>HN / AN</strong> — เลขโรงพยาบาลและเลขที่นอน รพ. (ถ้ามี)</li>
+  <li><strong>เพศ, วันเกิด, อายุ, สัญชาติ, ศาสนา</strong></li>
+  <li><strong>อาชีพ, ที่ทำงาน/โรงเรียน, ชั้นเรียน</strong></li>
+  <li><strong>โทรศัพท์, ผู้ปกครอง</strong> (สำหรับเด็กอายุ &lt; 15 ปี)</li>
+  <li><strong>ที่อยู่ขณะป่วย:</strong> บ้านเลขที่ + <strong>หมู่ที่</strong> (dropdown 12 หมู่บ้านในตำบลคำใหญ่) + ถนน + ตำบล/อำเภอ/จังหวัด (เติมไว้ให้แล้ว)</li>
+</ul>
+
+<h2>หัวข้อ 2: อาการและอาการแสดง</h2>
+<ul>
+  <li><strong>วันที่เริ่มป่วย, เวลา</strong></li>
+  <li><strong>สัญญาณชีพแรกรับ:</strong> อุณหภูมิ, ชีพจร, หายใจ, BP, น้ำหนัก</li>
+  <li><strong>รายการอาการของโรคนั้น ๆ</strong> — แต่ละอาการเลือก: มี / ไม่มี / ไม่ทราบ</li>
+  <li><strong>อาการอื่น ๆ</strong> — พิมพ์เพิ่มเติมในกล่องข้อความ</li>
+</ul>
+
+<blockquote><strong>💡 เคล็ดลับ:</strong> ถ้าผู้ป่วยมีอาการทุกอย่าง คลิก "ไม่มี" ทั้งหมดก่อน แล้วค่อยมาแก้เฉพาะอาการที่มี — เร็วกว่า</blockquote>
+
+<h2>หัวข้อ 3: การตรวจทางห้องปฏิบัติการ</h2>
+<p>แต่ละการตรวจ (เช่น CBC, RT-PCR, Culture) มีฟิลด์:</p>
+<ul>
+  <li><strong>สถานะ:</strong> เลือก "ตรวจ" หรือ "ไม่ตรวจ"</li>
+  <li><strong>สิ่งส่งตรวจ:</strong> เลือด/เสมหะ/อุจจาระ/ปัสสาวะ ฯลฯ</li>
+  <li><strong>วันที่ส่งตรวจ</strong></li>
+  <li><strong>ผลตรวจ:</strong> Positive / Negative / รายละเอียด</li>
+  <li><strong>ห้องปฏิบัติการ:</strong> ชื่อ Lab ที่ส่ง</li>
+</ul>
+
+<h2>หัวข้อ 4: การรักษา</h2>
+<ul>
+  <li><strong>วันที่รักษา, สถานพยาบาล, การวินิจฉัย</strong></li>
+  <li><strong>ประเภทผู้ป่วย:</strong> OPD / IPD / ค้นหาในชุมชน</li>
+  <li><strong>ผลการรักษา:</strong> กำลังรักษา / หาย / เสียชีวิต / ส่งต่อ</li>
+  <li><strong>วันจำหน่าย, ส่งต่อไปที่</strong></li>
+  <li><strong>ยาปฏิชีวนะ</strong></li>
+</ul>
+
+<h2>หัวข้อ 5: ปัจจัยเสี่ยง / ประวัติการสัมผัสโรค</h2>
+<ul>
+  <li><strong>ประวัติการเดินทาง</strong> ใน 7-30 วันก่อนป่วย</li>
+  <li><strong>ประวัติคนใกล้ชิดป่วย</strong></li>
+  <li><strong>โรคประจำตัว / ภาวะภูมิคุ้มกันบกพร่อง</strong></li>
+  <li><strong>ปัจจัยเฉพาะของโรค</strong> เช่น ทำนา, สัมผัสสัตว์, กินอาหารดิบ ฯลฯ</li>
+</ul>
+
+<h2>หัวข้อ 6: การค้นหาผู้สัมผัสโรค</h2>
+<p>ตารางที่ใส่รายชื่อผู้สัมผัสได้หลายคน แต่ละคนกรอก:</p>
+<ul>
+  <li>ชื่อ-สกุล, อายุ, เพศ</li>
+  <li>อาการ, วันที่เริ่มป่วย</li>
+  <li>ที่อยู่, ความสัมพันธ์</li>
+  <li><strong>📍 พิกัด GPS</strong> — กดปุ่ม 📡 ใช้ GPS หรือ 🗺️ เลือกบนแผนที่</li>
+</ul>
+<p>ปุ่ม <strong>+ เพิ่มแถว</strong> เพิ่มแถวได้ไม่จำกัด</p>
+
+<h2>หัวข้อ 7: การประเมินสถานการณ์ / มาตรการ</h2>
+<p>ช่องข้อความ 4 ช่อง:</p>
+<ol>
+  <li><strong>สรุปสถานการณ์</strong> — เล่าภาพรวมเหตุการณ์โดยย่อ</li>
+  <li><strong>มาตรการที่ดำเนินการ</strong> — เช่น พ่นยุง, ให้สุขศึกษา, แยกผู้ป่วย</li>
+  <li><strong>ปัญหา/อุปสรรค</strong> — เช่น เข้าถึงพื้นที่ยาก, ผู้ป่วยไม่ให้ความร่วมมือ</li>
+  <li><strong>ข้อเสนอแนะ</strong></li>
+</ol>
+
+<h2>หัวข้อ 8: รูปภาพแนบ</h2>
+<p>ดูรายละเอียดในหัวข้อ <a href="#sec-9">9. การจัดการรูปภาพแนบ</a></p>
+
+<h2>หัวข้อ 9: ผู้สอบสวนและผู้ให้ข้อมูล</h2>
+<ul>
+  <li><strong>ผู้ให้ข้อมูล</strong> + โทรศัพท์</li>
+  <li><strong>วันที่สอบสวน</strong> (ระบบเติมวันนี้ให้)</li>
+  <li><strong>หน่วยงาน</strong> (เติม "รพ.สต.บ้านคำใหญ่" ให้แล้ว)</li>
+  <li><strong>โทรศัพท์หน่วยงาน</strong></li>
+  <li><strong>ผู้สอบสวนหลัก</strong> (ระบบเติมชื่อของท่านให้)</li>
+</ul>
+
+<h3>7.1 ปุ่มที่อยู่ด้านล่าง</h3>
+<p>แถบ <strong>"sticky bar"</strong> ด้านล่างจะติดอยู่ตลอดขณะเลื่อน:</p>
+<ul>
+  <li><strong>💾 บันทึก</strong> — บันทึกร่าง สถานะยังเป็น "ร่าง"</li>
+  <li><strong>✓ บันทึก & ดูตัวอย่าง</strong> — บันทึกแล้วเปิดหน้าดูรายงาน</li>
+  <li><strong>📌 เสร็จสมบูรณ์</strong> — เปลี่ยนสถานะเป็น "เสร็จสมบูรณ์"</li>
+  <li><strong>← กลับ</strong> — ยกเลิกและกลับไปหน้ารายการ</li>
+</ul>
+
+<div class="callout-success"><strong>✓ สำคัญ:</strong> ระบบบันทึกอัตโนมัติทุก 60 วินาที — แม้ลืมกดบันทึก ข้อมูลก็จะไม่หาย</div>
+
+<hr>
+
+<h1 id="sec-8">8. การใช้ GPS และแผนที่</h1>
+
+<h2>8.1 ปักหมุดผู้ป่วย</h2>
+<p>ในหัวข้อที่ 1 (ที่อยู่) จะมีส่วน <strong>📍 พิกัด GPS ของผู้ป่วย</strong> ใต้ฟิลด์ที่อยู่ มี 2 วิธีปักหมุด:</p>
+
+<h3>วิธีที่ 1: ใช้ GPS ปัจจุบัน</h3>
+<ol>
+  <li>กดปุ่ม <strong>📡 ใช้ GPS</strong></li>
+  <li>เบราว์เซอร์จะถามขออนุญาตเข้าถึงตำแหน่ง — กด <strong>อนุญาต</strong></li>
+  <li>ระบบจะเติมพิกัด lat/lng ให้อัตโนมัติ</li>
+  <li>ตรวจสอบบนแผนที่ตัวอย่างที่แสดงข้างใต้</li>
+</ol>
+
+<h3>วิธีที่ 2: เลือกบนแผนที่</h3>
+<ol>
+  <li>กดปุ่ม <strong>🗺️ เลือกบนแผนที่</strong></li>
+  <li>หน้าต่างแผนที่จะเปิด</li>
+  <li><strong>คลิกที่จุด</strong>บนแผนที่เพื่อปักหมุด หรือ<strong>ลาก marker</strong> เพื่อปรับ</li>
+  <li>กด <strong>📡 GPS ปัจจุบัน</strong> ในกล่องนี้ก็ได้</li>
+  <li>กด <strong>ใช้ตำแหน่งนี้</strong> ยืนยัน</li>
+</ol>
+
+<h2>8.2 ปักหมุดผู้สัมผัส</h2>
+<p>ในตารางผู้สัมผัสโรค (หัวข้อ 6) แต่ละแถวมีคอลัมน์ <strong>📍 พิกัด GPS</strong> มี:</p>
+<ul>
+  <li>ช่อง lat / lng (พิมพ์เองได้)</li>
+  <li>ปุ่ม 📡 — ใช้ GPS ปัจจุบัน</li>
+  <li>ปุ่ม 🗺️ — เลือกบนแผนที่</li>
+</ul>
+
+<blockquote><strong>💡 เคล็ดลับ:</strong> เวลาลงพื้นที่ พกแท็บเล็ต/มือถือ กดปุ่ม 📡 ที่บ้านผู้ป่วย/ผู้สัมผัสจริง จะได้ตำแหน่งแม่นยำที่สุด</blockquote>
+
+<h2>8.3 สัญลักษณ์ที่ใช้บนแผนที่</h2>
+<table>
+<thead><tr><th>สัญลักษณ์</th><th>หมายถึง</th></tr></thead>
+<tbody>
+<tr><td>📍 หมุดทรงหยดน้ำ ขนาดใหญ่ สีของโรค</td><td>ผู้ป่วย (Index case)</td></tr>
+<tr><td>⚪ วงกลมสีส้ม มีตัวเลข 1, 2, 3...</td><td>ผู้สัมผัสโรค (Contact)</td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h1 id="sec-9">9. การจัดการรูปภาพแนบ</h1>
+<p>ในหัวข้อ 8 ของฟอร์ม สามารถแนบรูป (ภาพถ่ายผื่น, แผล Eschar, หน้าบ้านผู้ป่วย, การพ่นยุง, ฯลฯ)</p>
+
+<h3>9.1 อัปโหลดรูป</h3>
+<ol>
+  <li>คลิกปุ่ม <strong>📎 อัปโหลดรูป</strong></li>
+  <li>เลือกไฟล์ภาพจากเครื่อง (รองรับ jpg, png, gif, webp)</li>
+  <li>รองรับเลือกหลายไฟล์พร้อมกัน</li>
+  <li>ระบบจะอัปโหลดเข้า Google Drive Folder ที่กำหนด</li>
+  <li>รูปถูกบันทึกเป็น thumbnail ในรายงานทันที</li>
+</ol>
+
+<h3>9.2 ลบรูป</h3>
+<ul>
+  <li>เลื่อนเมาส์ไปที่รูป → กดปุ่ม <strong>×</strong> สีแดงที่มุมขวาบน</li>
+  <li>ยืนยันการลบ</li>
+  <li>รูปจะถูกย้ายไป Trash ใน Google Drive</li>
+</ul>
+
+<h3>9.3 ดูรูปขนาดเต็ม</h3>
+<p>คลิกที่ thumbnail → เปิดในแท็บใหม่ (ดูขนาดจริง)</p>
+
+<div class="callout-warning"><strong>⚠️ คำเตือน PDPA:</strong> หลีกเลี่ยงการถ่ายรูปใบหน้าผู้ป่วยที่มองเห็นชัด หากจำเป็นให้เบลอใบหน้า/ปิดบังก่อนอัปโหลด</div>
+
+<hr>
+
+<h1 id="sec-10">10. การส่งออกรายงาน (PDF / Word)</h1>
+
+<h3>10.1 ขั้นตอน</h3>
+<ol>
+  <li>เปิดรายงานที่ต้องการ (จากเมนู "รายงานทั้งหมด" → กด "ดู")</li>
+  <li>ในแถบด้านบน คลิกปุ่ม <strong>🖨️ พิมพ์ / PDF</strong></li>
+  <li>เบราว์เซอร์จะเปิดกล่อง print</li>
+  <li>เลือก <strong>Save as PDF</strong> เพื่อบันทึกเป็นไฟล์ PDF</li>
+</ol>
+
+<h3>10.2 รายงาน PDF ที่ได้จะมี</h3>
+<ul>
+  <li>หัวรายงาน: ชื่อแบบฟอร์ม + ชื่อหน่วยงาน + อำเภอ/จังหวัด</li>
+  <li>รหัสรายงาน + วันที่สอบสวน + ผู้บันทึก</li>
+  <li>ข้อมูลผู้ป่วยทั้งหมด 8 หัวข้อ</li>
+  <li>ตารางผลตรวจ Lab + ตารางผู้สัมผัส</li>
+  <li>รูปภาพแนบ (ถ้ามี)</li>
+  <li><strong>ช่องลงนามทีมสอบสวนโรค</strong> (พร้อมชื่อ+ตำแหน่ง+โทรศัพท์)</li>
+  <li>หัวเรื่องนำส่ง สสอ.ห้วยเม็ก</li>
+</ul>
+
+<h3>10.3 ส่ง PDF ไปยัง สสอ.ห้วยเม็ก</h3>
+<p>หลังบันทึก PDF แล้ว สามารถส่งทาง:</p>
+<ul>
+  <li>อีเมล</li>
+  <li>ไลน์ (กลุ่ม สสอ.ห้วยเม็ก)</li>
+  <li>หนังสือราชการแบบเดิม (พิมพ์ออก)</li>
+  <li>ระบบ E-saraban (ถ้าอำเภอใช้)</li>
+</ul>
+
+<h3>10.4 ทำเครื่องหมายส่งแล้ว</h3>
+<p>หลังส่ง PDF ไปยัง สสอ. แล้ว — กดปุ่ม <strong>📨 ทำเครื่องหมายส่งแล้ว</strong> ในหน้าดูรายงาน เพื่อเปลี่ยนสถานะเป็น "ส่งแล้ว" เพื่อสะดวกในการติดตาม</p>
+
+<hr>
+
+<h1 id="sec-11">11. ฟีเจอร์ AI สร้างรายงานเชิงพรรณนา</h1>
+
+<h2>11.1 ฟีเจอร์นี้ทำอะไร</h2>
+<p>ใช้ Google Gemini AI ช่วยร่าง <strong>รายงานทางระบาดวิทยาเชิงพรรณนา ฉบับสมบูรณ์</strong> ตามมาตรฐานกองระบาดวิทยา 9 หัวข้อหลัก:</p>
+<ol>
+  <li>บทคัดย่อ (Abstract)</li>
+  <li>บทนำ / ความเป็นมา</li>
+  <li>วัตถุประสงค์การสอบสวน</li>
+  <li>วิธีการสอบสวน</li>
+  <li>ผลการสอบสวน (Person/Place/Time)</li>
+  <li>มาตรการควบคุมโรค</li>
+  <li>สรุปและอภิปรายผล</li>
+  <li>ข้อเสนอแนะ</li>
+  <li>ทีมผู้สอบสวน</li>
+</ol>
+
+<h2>11.2 การตั้งค่าครั้งแรก (admin เท่านั้น)</h2>
+<p>ก่อนใช้ฟีเจอร์ AI ครั้งแรก ผู้ดูแลระบบต้องตั้งค่า API key:</p>
+<ol>
+  <li>เข้าเว็บ <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a></li>
+  <li>Login ด้วยบัญชี Google → กด <strong>Create API key</strong> → คัดลอก</li>
+  <li>ในระบบ → เมนู <strong>⚙️ ตั้งค่า</strong></li>
+  <li>ในส่วน <strong>🤖 AI สำหรับสร้างรายงานเชิงพรรณนา</strong></li>
+  <li>วาง API key → กด <strong>💾 บันทึก API Key</strong></li>
+</ol>
+
+<blockquote>Gemini API ฟรี 60 requests/นาที — เพียงพอสำหรับ รพ.สต.</blockquote>
+
+<h2>11.3 การใช้งาน</h2>
+<ol>
+  <li>เปิดรายงานที่ต้องการ (กด "ดู")</li>
+  <li>ในแถบด้านบน คลิกปุ่มสีม่วง-ชมพู <strong>🤖 สร้างรายงาน AI</strong></li>
+  <li>ระบบจะส่งข้อมูลไปให้ AI วิเคราะห์ — รอ 15-40 วินาที</li>
+  <li>หน้าต่างจะเปิดแสดง<strong>รายงานเต็มฉบับ</strong> (ความยาว 1,500-2,500 คำ)</li>
+  <li>ตัวเลือกการใช้งาน:
+    <ul>
+      <li><strong>📋 คัดลอก</strong> — copy ลงคลิปบอร์ดเพื่อวางใน Word</li>
+      <li><strong>🖨️ พิมพ์/PDF</strong> — เปิดหน้าใหม่พร้อมพิมพ์</li>
+      <li><strong>💾 ดาวน์โหลด .doc</strong> — โหลดเป็นไฟล์ Word</li>
+      <li><strong>🔄 สร้างใหม่</strong> — ให้ AI ลองเขียนใหม่อีกครั้ง</li>
+    </ul>
+  </li>
+</ol>
+
+<div class="callout-warning"><strong>⚠️ ข้อควรระวัง:</strong>
+<ul style="margin-top:6px">
+  <li><strong>AI เป็นเพียงผู้ช่วยร่าง</strong> — ต้อง<strong>ตรวจสอบและแก้ไขโดยผู้รับผิดชอบ</strong>ก่อนใช้ส่งหน่วยงานต้นสังกัด</li>
+  <li>AI จะใช้ "ผู้ป่วยเพศ___ อายุ___" แทนชื่อจริงในเนื้อหาหลัก (เพื่อปกป้อง PDPA)</li>
+  <li>หากข้อมูลในรายงานไม่ครบ AI จะระบุว่า "ข้อมูลไม่เพียงพอ" — ไม่แต่งข้อมูลขึ้นมาเอง</li>
+</ul>
+</div>
+
+<hr>
+
+<h1 id="sec-12">12. แผนที่การเกิดโรค</h1>
+<p>เมนู <strong>🗺️ แผนที่การเกิดโรค</strong> แสดงหมุดผู้ป่วยและผู้สัมผัสทั้งหมดในระบบบนแผนที่เดียว</p>
+
+<h3>12.1 การใช้งาน</h3>
+<ol>
+  <li>คลิกเมนู <strong>🗺️ แผนที่การเกิดโรค</strong></li>
+  <li>แผนที่แสดงพื้นที่ตำบลคำใหญ่ พร้อมหมุดผู้ป่วยทุกราย</li>
+  <li><strong>ตัวกรองด้านบน:</strong>
+    <ul>
+      <li><strong>โรค</strong> — เลือกแสดงเฉพาะโรคที่ต้องการ</li>
+      <li><strong>หมู่บ้าน</strong> — เลือกแสดงเฉพาะหมู่ที่ต้องการ</li>
+      <li><strong>☑ แสดงผู้สัมผัส</strong> — เปิด/ปิด การแสดงผู้สัมผัส</li>
+    </ul>
+  </li>
+  <li><strong>คลิกหมุด</strong> → popup แสดงข้อมูลย่อ + ลิงก์ไปดูรายงานเต็ม</li>
+  <li><strong>panel ขวา</strong> แสดงสถิติแยกตามหมู่บ้าน</li>
+</ol>
+
+<h3>12.2 ใช้แผนที่อย่างไรให้เกิดประโยชน์</h3>
+<ul>
+  <li>ดู <strong>คลัสเตอร์</strong> การระบาดในหมู่บ้านใดหมู่บ้านหนึ่ง</li>
+  <li>วาง<strong>แผนการพ่นยุง</strong>ในรัศมี 100 เมตรรอบบ้านผู้ป่วยไข้เลือดออก</li>
+  <li>ติดตาม<strong>การกระจายโรค</strong>ตามเวลา</li>
+  <li>ใช้ประกอบการประชุมทีมควบคุมโรค</li>
+</ul>
+
+<hr>
+
+<h1 id="sec-13">13. การจัดการรายงานทั้งหมด</h1>
+<p>เมนู <strong>📋 รายงานทั้งหมด</strong> เป็นที่จัดการรายงานทุกฉบับ</p>
+
+<h3>13.1 ฟีเจอร์ในหน้านี้</h3>
+<ul>
+  <li><strong>ค้นหา</strong> — พิมพ์ชื่อผู้ป่วย / HN / เลขบัตรประชาชน</li>
+  <li><strong>กรองตามโรค</strong> — dropdown ทั้ง 11 โรค</li>
+  <li><strong>กรองตามสถานะ</strong> — ร่าง / เสร็จสมบูรณ์ / ส่งแล้ว</li>
+  <li><strong>🔄 รีเฟรช</strong> — โหลดข้อมูลใหม่จาก Sheet</li>
+  <li><strong>+ สร้างใหม่</strong> — สร้างรายงานใหม่ทันที</li>
+</ul>
+
+<h3>13.2 การจัดการแต่ละรายงาน</h3>
+<p>ที่คอลัมน์สุดท้ายของแต่ละแถว มี 3 ลิงก์:</p>
+<ul>
+  <li><strong>ดู</strong> — เปิดดูรายงาน + ส่งออก PDF</li>
+  <li><strong>แก้</strong> — เปิดฟอร์มเพื่อแก้ไข</li>
+  <li><strong>ลบ</strong> — ลบรายงาน (มี dialog ยืนยัน)</li>
+</ul>
+
+<div class="callout-danger"><strong>⚠️ คำเตือน:</strong> การลบจะทำให้ข้อมูลหายถาวร — ลบเฉพาะรายงานที่กรอกผิดหรือทดสอบเท่านั้น</div>
+
+<h3>13.3 สถานะรายงาน 3 ระดับ</h3>
+<table>
+<thead><tr><th>สถานะ</th><th>แท็ก</th><th>หมายความว่า</th></tr></thead>
+<tbody>
+<tr><td>ร่าง (draft)</td><td><span class="tag tag-gray">ร่าง</span></td><td>กำลังกรอก ยังไม่เสร็จ</td></tr>
+<tr><td>เสร็จสมบูรณ์ (completed)</td><td><span class="tag tag-yellow">เสร็จสมบูรณ์</span></td><td>กรอกครบแล้ว ตรวจทานแล้ว</td></tr>
+<tr><td>ส่งแล้ว (submitted)</td><td><span class="tag tag-green">ส่งแล้ว</span></td><td>ส่ง สสอ.ห้วยเม็กแล้ว</td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h1 id="sec-14">14. การจัดการทีมสอบสวนโรค</h1>
+<p>เมนู <strong>👥 ทีมสอบสวนโรค</strong> — ระบบใช้รายชื่อจากที่นี่ในการแสดง<strong>ลายเซ็น</strong>ใน PDF รายงาน</p>
+
+<h3>14.1 การเพิ่มสมาชิก</h3>
+<ol>
+  <li>คลิกปุ่ม <strong>+ เพิ่มสมาชิก</strong></li>
+  <li>กรอก ชื่อ-สกุล, ตำแหน่ง, โทรศัพท์</li>
+  <li>เพิ่มได้ไม่จำกัด</li>
+</ol>
+
+<h3>14.2 การลบสมาชิก</h3>
+<p>กดปุ่ม <strong>ลบ</strong> ที่ด้านขวาของแถวที่ต้องการลบ</p>
+
+<h3>14.3 การบันทึก</h3>
+<ul>
+  <li>กรอกข้อมูลแล้วต้องกด <strong>💾 บันทึก</strong> ที่ด้านล่างเสมอ</li>
+  <li>ข้อมูลจะถูกบันทึกใน Sheet ส่วนกลาง — เจ้าหน้าที่คนอื่นเห็นได้</li>
+</ul>
+
+<blockquote><strong>💡 เคล็ดลับ:</strong> ตั้งทีมสอบสวนโรค 2-3 คนหลัก คือ ผอ.รพ.สต. + พยาบาลวิชาชีพผู้รับผิดชอบ + นักวิชาการ — ใช้ในรายงานทุกฉบับ</blockquote>
+
+<hr>
+
+<h1 id="sec-15">15. การตั้งค่าระบบ</h1>
+<p>เมนู <strong>⚙️ ตั้งค่า</strong> มี 3 ส่วน:</p>
+
+<h3>15.1 ข้อมูลหน่วยงาน</h3>
+<ul>
+  <li><strong>ชื่อหน่วยงาน</strong> — แสดงในหัวรายงาน PDF</li>
+  <li><strong>รหัสหน่วยบริการ</strong> — รหัส 5 หลักของ รพ.สต.</li>
+  <li><strong>อำเภอ, จังหวัด</strong></li>
+  <li><strong>ส่งรายงานไปยัง</strong> — เช่น "สำนักงานสาธารณสุขอำเภอห้วยเม็ก"</li>
+</ul>
+<p>กรอกแล้วกด <strong>💾 บันทึก</strong></p>
+
+<h3>15.2 AI Gemini API Key (admin เท่านั้น)</h3>
+<p>ดูรายละเอียดในหัวข้อ <a href="#sec-11">11.2 การตั้งค่า AI</a></p>
+
+<h3>15.3 ข้อมูลระบบ</h3>
+<p>แสดงข้อมูลทางเทคนิค — Google Sheet ID, Drive Folder ID, ระบบ AI ที่ใช้</p>
+
+<hr>
+
+<h1 id="sec-16">16. การจัดการผู้ใช้ (สำหรับผู้ดูแลระบบ)</h1>
+<p>เมนู <strong>🔐 จัดการผู้ใช้</strong> เห็นได้เฉพาะ admin</p>
+
+<h3>16.1 เพิ่มผู้ใช้ใหม่</h3>
+<ol>
+  <li>กด <strong>+ เพิ่มผู้ใช้ใหม่</strong></li>
+  <li>กรอก:
+    <ul>
+      <li><strong>Username</strong> (ภาษาอังกฤษ ตัวเลข ไม่มีช่องว่าง)</li>
+      <li><strong>รหัสผ่านชั่วคราว</strong> (อย่างน้อย 8 ตัว) — ผู้ใช้จะถูกบังคับเปลี่ยนเองตอน login ครั้งแรก</li>
+      <li>ชื่อ-สกุล, ตำแหน่ง, โทรศัพท์, อีเมล</li>
+      <li><strong>บทบาท:</strong> เจ้าหน้าที่ (investigator) หรือ ผู้ดูแลระบบ (admin)</li>
+    </ul>
+  </li>
+  <li>กด <strong>บันทึก</strong></li>
+  <li>แจ้ง username + รหัสชั่วคราว ให้ผู้ใช้</li>
+</ol>
+
+<h3>16.2 แก้ไขผู้ใช้</h3>
+<ul>
+  <li>กดลิงก์ <strong>แก้</strong> ที่หน้าตาราง</li>
+  <li>แก้ข้อมูลได้ทุกอย่างยกเว้น username</li>
+  <li><strong>เปลี่ยนรหัสผ่าน:</strong> กรอกในช่อง "รหัสใหม่" — ผู้ใช้จะถูกบังคับเปลี่ยนตอน login ครั้งต่อไป</li>
+  <li><strong>ปิดการใช้งาน:</strong> เปลี่ยน "สถานะ" เป็น "ปิด" — ผู้ใช้จะ login ไม่ได้</li>
+</ul>
+
+<h3>16.3 ลบผู้ใช้</h3>
+<ul>
+  <li>กดลิงก์ <strong>ลบ</strong></li>
+  <li>ยืนยันการลบ</li>
+  <li>⚠️ ไม่สามารถลบบัญชีตัวเองได้</li>
+</ul>
+
+<h3>16.4 บทบาท (Role)</h3>
+<table>
+<thead><tr><th>บทบาท</th><th>สิทธิ์</th></tr></thead>
+<tbody>
+<tr><td><span class="tag tag-red">admin</span></td><td>ทุกอย่าง — รวมถึงจัดการผู้ใช้ + audit log + ตั้ง API key</td></tr>
+<tr><td><span class="tag tag-blue">investigator</span></td><td>สร้าง/แก้/ลบรายงาน + ดูแผนที่ + จัดการทีม + ดูตั้งค่าหน่วยงาน</td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h1 id="sec-17">17. Audit Log — บันทึกการใช้งาน</h1>
+<p>เมนู <strong>📜 Audit Log</strong> เห็นได้เฉพาะ admin — แสดง 200 รายการล่าสุดของการกระทำในระบบ</p>
+
+<h3>17.1 การกระทำที่ถูกบันทึก</h3>
+<table>
+<thead><tr><th>Action</th><th>หมายถึง</th></tr></thead>
+<tbody>
+<tr><td><code>LOGIN_SUCCESS</code></td><td>login สำเร็จ</td></tr>
+<tr><td><code>LOGIN_FAILED</code></td><td>login ล้มเหลว (รหัสผิด)</td></tr>
+<tr><td><code>LOGOUT</code></td><td>ออกจากระบบ</td></tr>
+<tr><td><code>CREATE_REPORT</code></td><td>สร้างรายงานใหม่</td></tr>
+<tr><td><code>UPDATE_REPORT</code></td><td>แก้ไขรายงาน</td></tr>
+<tr><td><code>DELETE_REPORT</code></td><td>ลบรายงาน</td></tr>
+<tr><td><code>UPLOAD_IMAGE</code></td><td>อัปโหลดรูป</td></tr>
+<tr><td><code>DELETE_IMAGE</code></td><td>ลบรูป</td></tr>
+<tr><td><code>CREATE_USER</code></td><td>สร้างผู้ใช้</td></tr>
+<tr><td><code>UPDATE_USER</code></td><td>แก้ไขผู้ใช้</td></tr>
+<tr><td><code>DELETE_USER</code></td><td>ลบผู้ใช้</td></tr>
+<tr><td><code>CHANGE_PASSWORD</code></td><td>เปลี่ยนรหัสผ่าน</td></tr>
+<tr><td><code>AI_GENERATE</code></td><td>สั่ง AI สร้างรายงาน</td></tr>
+<tr><td><code>SET_API_KEY</code></td><td>ตั้ง/ลบ API key</td></tr>
+</tbody>
+</table>
+
+<h3>17.2 ใช้ Audit Log อย่างไร</h3>
+<ul>
+  <li><strong>ตรวจสอบความถูกต้อง:</strong> ใครแก้รายงานเมื่อไหร่</li>
+  <li><strong>ความปลอดภัย:</strong> ดูว่ามี LOGIN_FAILED หลายครั้งจาก user ไหน — อาจถูกแฮ็ก</li>
+  <li><strong>PDPA Compliance:</strong> มีหลักฐานว่าใครเข้าถึงข้อมูลผู้ป่วยเมื่อใด</li>
+</ul>
+
+<hr>
+
+<h1 id="sec-18">18. การใช้งานบนมือถือ</h1>
+<p>ระบบรองรับมือถือเต็มรูปแบบ — เหมาะสำหรับเจ้าหน้าที่ลงพื้นที่</p>
+
+<h3>18.1 การเปิดเมนู</h3>
+<ul>
+  <li>บนมือถือ Sidebar ถูกซ่อนไว้ — กดปุ่ม <strong>☰</strong> มุมซ้ายบนเพื่อเปิด</li>
+  <li>คลิกที่นอกเมนูเพื่อปิด</li>
+</ul>
+
+<h3>18.2 ฟีเจอร์ที่เด่นบนมือถือ</h3>
+<ul>
+  <li><strong>📡 GPS</strong> — ใช้ตำแหน่งจริงตอนยืนอยู่หน้าบ้านผู้ป่วย</li>
+  <li><strong>📷 อัปโหลดรูป</strong> — ถ่ายตรงจากกล้องมือถือ → อัปโหลดเข้าระบบ</li>
+  <li><strong>เบอร์โทรศัพท์</strong> — แตะที่หมายเลข (จะโทรได้ทันที)</li>
+</ul>
+
+<h3>18.3 เคล็ดลับสำหรับมือถือ</h3>
+<ul>
+  <li>ใช้แท็บเล็ตจะกรอกฟอร์มสะดวกกว่ามือถือเล็ก</li>
+  <li><strong>บันทึกหน้าจอเป็น Home screen icon</strong> — เปิดได้เร็วเหมือนแอป</li>
+  <li>ตรวจสอบให้แน่ใจว่ามีอินเทอร์เน็ตขณะลงพื้นที่ (3G/4G/5G)</li>
+</ul>
+
+<hr>
+
+<h1 id="sec-19">19. ปัญหาที่พบบ่อยและวิธีแก้</h1>
+
+<h3>19.1 หน้าขาวเปล่าหลัง login</h3>
+<p><strong>สาเหตุ:</strong> เบราว์เซอร์โหลด CSS หรือ JS ไม่ครบ</p>
+<p><strong>วิธีแก้:</strong></p>
+<ol>
+  <li>กด Ctrl+F5 (หรือ Cmd+Shift+R บน Mac) — โหลดใหม่ + ล้าง cache</li>
+  <li>ปิดเบราว์เซอร์ → เปิดใหม่</li>
+  <li>ลองเปิดใน Incognito tab</li>
+</ol>
+
+<h3>19.2 GPS ไม่ทำงาน</h3>
+<p><strong>สาเหตุ:</strong> เบราว์เซอร์ไม่ได้รับอนุญาต</p>
+<p><strong>วิธีแก้:</strong></p>
+<ol>
+  <li>คลิกไอคอน 🔒 หน้า URL → "ตำแหน่งที่ตั้ง" → "อนุญาต"</li>
+  <li>โหลดหน้าใหม่</li>
+  <li>ตรวจสอบว่าเปิด GPS บนมือถือ</li>
+</ol>
+
+<h3>19.3 อัปโหลดรูปไม่ได้</h3>
+<p><strong>สาเหตุที่เป็นไปได้:</strong> ไฟล์ใหญ่เกิน 10 MB / Drive Folder ไม่อนุญาตให้เขียน / เบราว์เซอร์ค้าง</p>
+<p><strong>วิธีแก้:</strong> ลดขนาดไฟล์ก่อน (ใช้ Photo Compress ในมือถือ) หรือแจ้งผู้ดูแลระบบ</p>
+
+<h3>19.4 AI สร้างรายงานไม่ได้</h3>
+<ul>
+  <li><strong>"ยังไม่ได้ตั้งค่า API key":</strong> แจ้ง admin ตั้งค่า (ดูหัวข้อ 11.2)</li>
+  <li><strong>"Gemini API error 429":</strong> ใช้เกินโควตา (60 requests/นาที) — รอ 1 นาทีแล้วลองใหม่</li>
+  <li><strong>"Gemini API error 400":</strong> ข้อมูลในรายงานไม่ครบ — กรอกข้อมูลให้มากขึ้น</li>
+</ul>
+
+<h3>19.5 ลืมรหัสผ่าน</h3>
+<p>แจ้งผู้ดูแลระบบ → admin จะรีเซ็ตรหัสให้ใน "จัดการผู้ใช้" → ผู้ใช้จะถูกบังคับเปลี่ยนรหัสในการ login ครั้งต่อไป</p>
+
+<h3>19.6 บัญชีถูกล็อก (login ผิด 5 ครั้ง)</h3>
+<p>รอ 15 นาทีแล้วลองใหม่ — หรือแจ้ง admin ให้รีเซ็ต</p>
+
+<h3>19.7 ข้อมูลที่กรอกไว้หาย</h3>
+<p><strong>ตรวจสอบ:</strong></p>
+<ul>
+  <li>เปิด Cache.invReports() ในเมนู Console (F12) แล้วโหลดใหม่</li>
+  <li>ดูใน Audit Log ว่ามีคนลบหรือไม่</li>
+  <li>ตรวจ Google Sheet โดยตรง — ข้อมูลทุกอย่างอยู่ใน sheet <code>reports</code></li>
+</ul>
+
+<hr>
+
+<h1 id="sec-20">20. ข้อแนะนำการใช้งาน (Best Practices)</h1>
+
+<h3>20.1 การกรอกข้อมูล</h3>
+<ul>
+  <li>กรอก <strong>วันที่เริ่มป่วย</strong> ให้ตรง — ใช้คำนวณ epi curve</li>
+  <li>ใส่<strong>ที่อยู่ครบถ้วน</strong> — ใช้แสดงบนแผนที่</li>
+  <li><strong>ปักหมุด GPS เสมอ</strong> — ทำให้แผนที่ใช้งานได้</li>
+  <li><strong>ถ่ายรูปประกอบ</strong> — แผล Eschar, ผื่น, การพ่นยุง, ฯลฯ</li>
+  <li><strong>บันทึกบ่อย ๆ</strong> — กดบันทึกหลังกรอกแต่ละหัวข้อ</li>
+</ul>
+
+<h3>20.2 ความปลอดภัย</h3>
+<ul>
+  <li><strong>อย่าแชร์ password</strong> — แต่ละคนใช้บัญชีตนเอง</li>
+  <li><strong>Logout ทุกครั้ง</strong> เมื่อใช้คอมพิวเตอร์สาธารณะ/ของส่วนกลาง</li>
+  <li><strong>เปลี่ยนรหัสผ่านทุก 3 เดือน</strong> (ไปที่ "โปรไฟล์")</li>
+  <li><strong>อย่าถ่ายรูปหน้าจอ</strong>ส่งให้คนอื่นที่มีข้อมูลผู้ป่วยชัดเจน</li>
+</ul>
+
+<h3>20.3 ความถูกต้องของข้อมูล</h3>
+<ul>
+  <li><strong>ตรวจทาน 2 รอบ</strong>ก่อนกด "เสร็จสมบูรณ์"</li>
+  <li>ใช้ <strong>AI สร้างรายงานเชิงพรรณนา</strong> เป็นเครื่องมือร่าง — ต้องตรวจแก้ก่อนส่ง</li>
+  <li>ก่อนส่ง สสอ. ควรให้<strong>หัวหน้าทีม</strong>ตรวจอีกครั้ง</li>
+</ul>
+
+<h3>20.4 PDPA (การคุ้มครองข้อมูลส่วนบุคคล)</h3>
+<div class="callout-danger">
+<ul style="margin-top:6px">
+  <li>ระบบนี้เก็บ<strong>ข้อมูลอ่อนไหวด้านสุขภาพ</strong> — ปฏิบัติตาม พ.ร.บ.PDPA อย่างเคร่งครัด</li>
+  <li><strong>ห้าม</strong>คัดลอกข้อมูลผู้ป่วยไปไว้ที่อื่น (Google Sheet ส่วนตัว, ไลน์ส่วนตัว, ฯลฯ)</li>
+  <li>การส่งรายงานให้ สสอ. ต้องผ่านช่องทางทางการ (อีเมลของหน่วยงาน) เท่านั้น</li>
+  <li>หากผู้ป่วยขอใช้สิทธิ์ตาม PDPA → แจ้ง admin</li>
+</ul>
+</div>
+
+<h3>20.5 การสำรองข้อมูล</h3>
+<ul>
+  <li>ข้อมูลทั้งหมดเก็บบน Google Sheet — Google สำรองอัตโนมัติ</li>
+  <li>แนะนำ: admin ควร <strong>File → Make a copy</strong> ของ Sheet ทุก 1-3 เดือน เก็บเป็น snapshot</li>
+</ul>
+
+<hr>
+
+<h1 id="sec-21">21. การติดต่อสนับสนุน</h1>
+
+<h3>21.1 ติดต่อภายในหน่วยงาน</h3>
+<ul>
+  <li><strong>ผู้ดูแลระบบ (admin)</strong> — สำหรับเรื่องบัญชี, รหัสผ่าน, การตั้งค่า</li>
+  <li><strong>หัวหน้างานควบคุมโรค</strong> — สำหรับเรื่องเนื้อหาแบบฟอร์ม การตีความข้อมูล</li>
+</ul>
+
+<h3>21.2 อ้างอิงทางวิชาการ</h3>
+<ul>
+  <li>กองระบาดวิทยา กรมควบคุมโรค: <a href="https://ddc.moph.go.th/doe" target="_blank">ddc.moph.go.th/doe</a></li>
+  <li>คู่มือนิยามโรค: "นิยามโรคและแนวทางการรายงานโรคติดต่ออันตรายและโรคติดต่อที่ต้องเฝ้าระวังในประเทศไทย"</li>
+  <li>สำนักงานสาธารณสุขอำเภอห้วยเม็ก จ.กาฬสินธุ์</li>
+</ul>
+
+<h3>21.3 รายงานปัญหาทางเทคนิค</h3>
+<p>หากพบปัญหาในระบบ ให้ระบุข้อมูลต่อไปนี้แจ้งผู้ดูแลระบบ:</p>
+<ol>
+  <li>หน้าจอที่เกิดปัญหา (ถ่ายรูป)</li>
+  <li>ขั้นตอนที่ทำก่อนเกิดปัญหา</li>
+  <li>ข้อความ error ที่เห็น (ถ้ามี)</li>
+  <li>เบราว์เซอร์ที่ใช้ + อุปกรณ์ (Chrome / Safari, มือถือ / คอมฯ)</li>
+</ol>
+
+<hr>
+
+<h1 id="app-a">ภาคผนวก ก. ปุ่มลัดและคำสั่งสำคัญ</h1>
+<table>
+<thead><tr><th>ปุ่มลัด</th><th>ใช้ทำอะไร</th></tr></thead>
+<tbody>
+<tr><td><code>Ctrl+S</code></td><td>บันทึกฟอร์ม (เมื่อ focus อยู่ที่ฟิลด์)</td></tr>
+<tr><td><code>F5</code> / <code>Ctrl+R</code></td><td>โหลดหน้าใหม่</td></tr>
+<tr><td><code>Ctrl+F5</code></td><td>โหลดใหม่ + ล้าง cache</td></tr>
+<tr><td><code>F12</code></td><td>เปิด DevTools (สำหรับ debug)</td></tr>
+<tr><td><code>Ctrl+P</code></td><td>พิมพ์หน้าเว็บ</td></tr>
+</tbody>
+</table>
+
+<h1 id="app-b">ภาคผนวก ข. รายการ 12 หมู่บ้านในตำบลคำใหญ่</h1>
+<table>
+<thead><tr><th>หมู่ที่</th><th>ชื่อหมู่บ้าน</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>บ้านหัวสนาม</td></tr>
+<tr><td>2</td><td>บ้านคำเจริญ</td></tr>
+<tr><td>3</td><td>บ้านชัยศรี</td></tr>
+<tr><td>4</td><td>บ้านนาดี</td></tr>
+<tr><td>5</td><td>บ้านห้วยยาง</td></tr>
+<tr><td>6</td><td>บ้านห้วยม่วง</td></tr>
+<tr><td>7</td><td>บ้านคำใหญ่</td></tr>
+<tr><td>8</td><td>บ้านคำถาวร</td></tr>
+<tr><td>9</td><td>บ้านโพธิ์ทอง</td></tr>
+<tr><td>10</td><td>บ้านโคกป่ากุง</td></tr>
+<tr><td>11</td><td>บ้านคำใหญ่</td></tr>
+<tr><td>12</td><td>บ้านคำเจริญ</td></tr>
+</tbody>
+</table>
+
+<h1 id="app-c">ภาคผนวก ค. คำศัพท์ที่ควรรู้</h1>
+<table>
+<thead><tr><th>คำย่อ</th><th>คำเต็ม</th><th>ความหมาย</th></tr></thead>
+<tbody>
+<tr><td><code>HN</code></td><td>Hospital Number</td><td>เลขประจำตัวผู้ป่วยใน รพ.</td></tr>
+<tr><td><code>AN</code></td><td>Admission Number</td><td>เลขนอน รพ.</td></tr>
+<tr><td><code>OPD</code></td><td>Outpatient Department</td><td>ผู้ป่วยนอก</td></tr>
+<tr><td><code>IPD</code></td><td>Inpatient Department</td><td>ผู้ป่วยใน</td></tr>
+<tr><td><code>AFP</code></td><td>Acute Flaccid Paralysis</td><td>กล้ามเนื้ออ่อนแรงเฉียบพลัน</td></tr>
+<tr><td><code>AEFI</code></td><td>Adverse Event Following Immunization</td><td>เหตุการณ์ไม่พึงประสงค์หลังรับวัคซีน</td></tr>
+<tr><td><code>EPI</code></td><td>Expanded Programme on Immunization</td><td>งานสร้างเสริมภูมิคุ้มกันโรค</td></tr>
+<tr><td><code>PDPA</code></td><td>Personal Data Protection Act</td><td>พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล</td></tr>
+<tr><td><code>สสอ.</code></td><td>สำนักงานสาธารณสุขอำเภอ</td><td>—</td></tr>
+<tr><td><code>รพ.สต.</code></td><td>โรงพยาบาลส่งเสริมสุขภาพตำบล</td><td>—</td></tr>
+</tbody>
+</table>
+
+<div class="footer">
+  <p><strong>คู่มือฉบับนี้ปรับปรุงล่าสุด:</strong> v3.1 (พฤษภาคม 2569)</p>
+  <p><strong>จัดทำโดย:</strong> งานควบคุมโรค โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านคำใหญ่<br>อำเภอห้วยเม็ก จังหวัดกาฬสินธุ์</p>
+</div>
+
+</main>
+</div>
+
+<script>
+// Reading progress bar
+window.addEventListener('scroll', function() {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress').style.width = scrolled + '%';
+});
+
+// Highlight active TOC item
+const headings = document.querySelectorAll('h1[id]');
+const tocLinks = document.querySelectorAll('.toc a');
+function updateActive() {
+  let current = '';
+  headings.forEach(h => {
+    if (window.scrollY >= h.offsetTop - 100) current = h.id;
+  });
+  tocLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', updateActive);
+updateActive();
+
+// Close mobile TOC when clicking link
+document.querySelectorAll('.toc a').forEach(a => {
+  a.addEventListener('click', () => {
+    if (window.innerWidth < 900) document.querySelector('.toc').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
